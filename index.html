@@ -1,0 +1,715 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>برای ستاره من</title>
+
+<style>
+:root {
+    --blue: #398dcc;
+    --dark: #245b86;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Tahoma, sans-serif;
+    background: linear-gradient(135deg, #d9edff, #f5faff, #c6e4ff);
+    color: var(--dark);
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* صفحه ورود */
+
+.intro-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: linear-gradient(135deg, #d9edff, #b8dcfa, #eaf5ff);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.intro-screen.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* قلب سه بعدی */
+
+.heart-button {
+    background: linear-gradient(
+        145deg,
+        #8bd5ff 0%,
+        #398dcc 35%,
+        #1261a3 70%,
+        #084477 100%
+    );
+
+    border: 3px solid rgba(255,255,255,0.65);
+    border-radius: 35px;
+
+    width: 210px;
+    height: 210px;
+
+    font-size: 145px;
+    color: white;
+    line-height: 1;
+
+    cursor: pointer;
+
+    text-shadow:
+        3px 5px 3px rgba(0,40,90,0.4),
+        0 0 15px rgba(255,255,255,0.5);
+
+    box-shadow:
+        inset 8px 8px 15px rgba(255,255,255,0.55),
+        inset -8px -10px 18px rgba(0,40,90,0.35),
+        0 15px 25px rgba(20,90,150,0.35),
+        0 25px 45px rgba(20,90,150,0.2);
+
+    animation: heartbeat 1.2s infinite;
+    transition: transform 0.3s;
+}
+
+.heart-button:hover {
+    transform: scale(1.12);
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    15% { transform: scale(1.12); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.08); }
+    60% { transform: scale(1); }
+    100% { transform: scale(1); }
+}
+
+.intro-text {
+    color: #245b86;
+    font-size: 20px;
+    margin-top: 30px;
+    font-weight: bold;
+}
+
+.countdown {
+    font-size: 75px;
+    font-weight: bold;
+    color: #287fbd;
+    margin-top: 20px;
+    animation: countAnimation 0.8s ease;
+}
+
+@keyframes countAnimation {
+    from {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* محتوای اصلی */
+
+.main-content {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1s ease;
+}
+
+.main-content.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* سربرگ */
+
+header {
+    padding: 65px 20px 35px;
+}
+
+header h1 {
+    font-size: 42px;
+    color: #287fbd;
+    margin: 0;
+}
+
+.container {
+    width: 90%;
+    max-width: 850px;
+    margin: auto;
+}
+
+.card {
+    background: rgba(255,255,255,0.85);
+    padding: 28px;
+    border-radius: 22px;
+    margin: 25px 0;
+    box-shadow: 0 8px 25px rgba(36,91,134,0.13);
+}
+
+h2 {
+    color: #287fbd;
+}
+
+/* تایمر رابطه */
+
+.timer {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.time-box {
+    background: linear-gradient(135deg, #287fbd, #55a5df);
+    color: white;
+    padding: 18px;
+    border-radius: 15px;
+    min-width: 85px;
+}
+
+.time-box span {
+    display: block;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.time-box small {
+    font-size: 12px;
+}
+
+/* نامه */
+
+.letter {
+    line-height: 2.5;
+    font-size: 16px;
+    white-space: pre-line;
+}
+
+/* گالری */
+
+.gallery {
+    position: relative;
+    max-width: 500px;
+    margin: 25px auto 10px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #e3f1ff;
+}
+
+.gallery img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 20px;
+    display: block;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.gallery-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: rgba(36,91,134,0.8);
+    color: white;
+    font-size: 28px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.gallery-btn:hover {
+    background: #287fbd;
+    transform: translateY(-50%) scale(1.08);
+}
+
+.gallery-btn.prev {
+    right: 12px;
+}
+
+.gallery-btn.next {
+    left: 12px;
+}
+
+.gallery-counter {
+    margin-top: 15px;
+    color: #287fbd;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.gallery-dots {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 14px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #b6d8f3;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+}
+
+.dot.active {
+    background: #287fbd;
+    transform: scale(1.3);
+}
+
+/* موسیقی */
+
+.music-note {
+    font-size: 45px;
+    color: #398dcc;
+}
+
+audio {
+    width: 100%;
+    max-width: 400px;
+    margin-top: 20px;
+}
+
+/* پایین سایت */
+
+footer {
+    padding: 30px 15px;
+    color: #398dcc;
+}
+
+/* قلب‌های شناور */
+
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    color: #398dcc;
+    animation: floatUp 6s linear infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* موبایل */
+
+@media(max-width: 550px) {
+
+    header h1 {
+        font-size: 32px;
+    }
+
+    .gallery img {
+        height: 320px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .heart-button {
+        width: 175px;
+        height: 175px;
+        font-size: 120px;
+    }
+
+    .intro-text {
+        font-size: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- صفحه ورود -->
+
+<div class="intro-screen" id="introScreen">
+
+    <button class="heart-button"
+            id="heartButton"
+            onclick="startCountdown()">
+        ♥
+    </button>
+
+    <div class="intro-text" id="introText">
+        برای ورود روی قلب بزن
+    </div>
+
+    <div class="countdown" id="countdown"></div>
+
+</div>
+
+<!-- محتوای اصلی سایت -->
+
+<div class="main-content" id="mainContent">
+
+<header>
+    <h1>ستاره من ✨</h1>
+</header>
+
+<div class="container">
+
+    <!-- تایمر رابطه -->
+
+    <section class="card">
+        <h2>از شروع قشنگ‌ترین اتفاق زندگیم ❤️</h2>
+
+        <p>از وقتی تو رو دارم، خیلی چیزا برام قشنگ‌تر شده.</p>
+
+        <div class="timer">
+
+            <div class="time-box">
+                <span id="days">0</span>
+                <small>روز</small>
+            </div>
+
+            <div class="time-box">
+                <span id="hours">0</span>
+                <small>ساعت</small>
+            </div>
+
+            <div class="time-box">
+                <span id="minutes">0</span>
+                <small>دقیقه</small>
+            </div>
+
+            <div class="time-box">
+                <span id="seconds">0</span>
+                <small>ثانیه</small>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- نامه عاشقانه -->
+
+    <section class="card">
+        <h2>برای تو، ستاره من ❤️</h2>
+
+        <p class="letter">
+نمی‌دونم چطور باید تمام حسم رو توی چند جمله بگم.
+
+فقط می‌دونم از وقتی تو وارد زندگیم شدی، همه‌چی برام قشنگ‌تر شده.
+
+بودنت، خنده‌هات و حتی ساده‌ترین لحظه‌هایی که کنارتم، برام ارزشمندن.
+
+شاید همیشه نتونم احساسم رو اون‌جوری که باید نشون بدم،
+ولی بدون که خیلی خوشحالم تو رو دارم.
+
+امیدوارم همیشه کنار هم بمونیم و خاطره‌های قشنگ‌تری بسازیم.
+
+دوستت دارم، بیشتر از چیزی که فکر می‌کنی.
+        </p>
+    </section>
+
+    <!-- گالری عکس -->
+
+    <section class="card">
+
+        <h2>قشنگ‌ترین خاطره‌های ما</h2>
+
+        <div class="gallery">
+
+            <img
+                id="slideImage"
+                src="./photos/photo1.jpg.jpeg"
+                alt="خاطره ما"
+            >
+
+            <button
+                class="gallery-btn prev"
+                onclick="previousPhoto()"
+                aria-label="عکس قبلی"
+            >❯</button>
+
+            <button
+                class="gallery-btn next"
+                onclick="nextPhoto()"
+                aria-label="عکس بعدی"
+            >❮</button>
+
+        </div>
+
+        <div class="gallery-counter" id="photoCounter">
+            1 / 4
+        </div>
+
+        <div class="gallery-dots">
+            <button class="dot active" onclick="goToPhoto(0)"></button>
+            <button class="dot" onclick="goToPhoto(1)"></button>
+            <button class="dot" onclick="goToPhoto(2)"></button>
+            <button class="dot" onclick="goToPhoto(3)"></button>
+        </div>
+
+    </section>
+
+    <!-- آهنگ -->
+
+    <section class="card music-box">
+
+        <div class="music-note">♫</div>
+
+        <h2>آهنگ مخصوص ما</h2>
+
+        <p>این آهنگ تقدیم به تو ❤️</p>
+
+        <audio controls loop preload="metadata">
+            <source src="./music.mp3" type="audio/mpeg">
+            مرورگر شما از پخش موسیقی پشتیبانی نمی‌کند.
+        </audio>
+
+    </section>
+
+</div>
+
+<footer>
+    ساخته شده با عشق برای ستاره من
+</footer>
+
+</div>
+
+<script>
+
+/* ورود به سایت و شمارش معکوس */
+
+let countdownStarted = false;
+
+function startCountdown() {
+
+    if (countdownStarted) return;
+
+    countdownStarted = true;
+
+    const heartButton = document.getElementById("heartButton");
+    const introText = document.getElementById("introText");
+    const countdown = document.getElementById("countdown");
+
+    heartButton.style.display = "none";
+
+    introText.textContent = "تا ۳ بشمار...";
+
+    let number = 3;
+
+    countdown.textContent = number;
+
+    const timer = setInterval(function() {
+
+        number--;
+
+        if (number > 0) {
+
+            countdown.textContent = number;
+
+            countdown.style.animation = "none";
+            countdown.offsetHeight;
+            countdown.style.animation = "countAnimation 0.8s ease";
+
+        } else {
+
+            clearInterval(timer);
+
+            introText.textContent = "برای تو، ستاره من ❤️";
+            countdown.textContent = "";
+
+            setTimeout(function() {
+
+                document.getElementById("introScreen").classList.add("hide");
+
+                document.getElementById("mainContent").classList.add("show");
+
+            }, 500);
+
+        }
+
+    }, 1000);
+
+}
+
+
+/* تایمر رابطه */
+
+const startDate = new Date(2026, 10, 20, 15, 22, 0);
+
+function updateTimer() {
+
+    const now = new Date();
+    let difference = now - startDate;
+
+    if (difference < 0) {
+        difference = 0;
+    }
+
+    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((difference / (1000 * 60)) % 60);
+    const seconds = Math.floor((difference / 1000) % 60);
+
+    document.getElementById("days").textContent = days;
+    document.getElementById("hours").textContent = hours;
+    document.getElementById("minutes").textContent = minutes;
+    document.getElementById("seconds").textContent = seconds;
+
+}
+
+updateTimer();
+setInterval(updateTimer, 1000);
+
+
+/* گالری عکس‌ها */
+
+const photos = [
+    "./photos/photo1.jpg.jpeg",
+    "./photos/photo2.jpg.jpeg",
+    "./photos/photo3.jpg.jpeg",
+    "./photos/photo4.jpg.jpeg"
+];
+
+let currentPhoto = 0;
+
+const slideImage = document.getElementById("slideImage");
+
+function showPhoto() {
+
+    slideImage.style.opacity = "0";
+
+    setTimeout(() => {
+
+        slideImage.src = photos[currentPhoto];
+
+        document.getElementById("photoCounter").textContent =
+            (currentPhoto + 1) + " / " + photos.length;
+
+        const dots = document.querySelectorAll(".dot");
+
+        dots.forEach((dot, index) => {
+            dot.classList.toggle("active", index === currentPhoto);
+        });
+
+        slideImage.style.opacity = "1";
+
+    }, 200);
+
+}
+
+function nextPhoto() {
+
+    currentPhoto++;
+
+    if (currentPhoto >= photos.length) {
+        currentPhoto = 0;
+    }
+
+    showPhoto();
+
+}
+
+function previousPhoto() {
+
+    currentPhoto--;
+
+    if (currentPhoto < 0) {
+        currentPhoto = photos.length - 1;
+    }
+
+    showPhoto();
+
+}
+
+function goToPhoto(index) {
+
+    currentPhoto = index;
+    showPhoto();
+
+}
+
+
+/* ورق زدن با لمس موبایل */
+
+let touchStartX = 0;
+let touchEndX = 0;
+
+slideImage.addEventListener("touchstart", function(event) {
+
+    touchStartX = event.changedTouches[0].screenX;
+
+}, { passive: true });
+
+slideImage.addEventListener("touchend", function(event) {
+
+    touchEndX = event.changedTouches[0].screenX;
+
+    const difference = touchStartX - touchEndX;
+
+    if (Math.abs(difference) > 50) {
+
+        if (difference > 0) {
+            nextPhoto();
+        } else {
+            previousPhoto();
+        }
+
+    }
+
+}, { passive: true });
+
+
+/* قلب‌های شناور */
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "floating-heart";
+    heart.textContent = "♡";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 8000);
+
+}
+
+setInterval(createHeart, 700);
+
+</script>
+
+</body>
+</html>
